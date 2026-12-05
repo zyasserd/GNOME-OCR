@@ -1,0 +1,126 @@
+/* Colours follow the GNOME accent colour; the rgba() lines are fallbacks.
+   NB st-transparentize(c, x) *subtracts* x from the alpha. */
+
+.screen-text-dim {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+/* selected text: one continuous band per line, like an editor's selection */
+.screen-text-selection {
+  border-radius: 3px;
+  background-color: rgba(53, 132, 228, 0.45);
+  background-color: st-transparentize(-st-accent-color, 0.55);
+}
+
+/* word under the pointer */
+.screen-text-hover {
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* each word glows briefly as it is recognised */
+.screen-text-appear {
+  border-radius: 3px;
+  background-color: rgba(53, 132, 228, 0.22);
+  background-color: st-transparentize(-st-accent-color, 0.8);
+}
+
+/* box selection */
+.screen-text-marquee {
+  border-radius: 2px;
+  border: 1px solid rgba(53, 132, 228, 0.9);
+  border: 1px solid -st-accent-color;
+  background-color: rgba(53, 132, 228, 0.1);
+  background-color: st-transparentize(-st-accent-color, 0.88);
+}
+
+/* hint bar, bottom centre (like the screenshot UI's panel) */
+.screen-text-pill {
+  margin-bottom: 48px;
+  padding: 8px 10px 8px 16px;
+  spacing: 14px;
+  border-radius: 999px;
+  color: #ffffff;
+  background-color: rgba(34, 34, 38, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.screen-text-pill-title {
+  font-weight: bold;
+  padding-right: 6px;
+}
+
+.screen-text-hint {
+  spacing: 6px;
+}
+
+/* keycaps */
+.screen-text-key {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.screen-text-action {
+  color: rgba(255, 255, 255, 0.65);
+  padding-right: 6px;
+}
+
+.screen-text-pill-muted {
+  color: rgba(255, 255, 255, 0.55);
+  padding-right: 4px;
+}
+
+/* links and emails in the text: Ctrl+click opens them */
+.screen-text-link {
+  background-color: rgba(53, 132, 228, 0.85);
+  background-color: st-transparentize(-st-accent-color, 0.15);
+  border-radius: 1px;
+}
+
+/* the chip on a QR code:  [▦ example.com  Open  Copy] */
+.screen-text-qr {
+  padding: 6px 6px 6px 12px;
+  spacing: 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  background-color: rgba(34, 34, 38, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.screen-text-qr-icon {
+  icon-size: 16px;
+}
+
+.screen-text-qr-label {
+  font-weight: bold;
+  padding-right: 4px;
+}
+
+.screen-text-qr-button {
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.screen-text-qr-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.screen-text-qr-button.primary {
+  background-color: rgb(53, 132, 228);
+  background-color: -st-accent-color;
+  color: -st-accent-fg-color;
+}
+
+.screen-text-qr-button.primary:hover {
+  background-color: st-lighten(-st-accent-color, 6%);
+}

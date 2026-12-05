@@ -1,0 +1,10 @@
+{
+  "uuid": "screen-text@zyasserd.github.io",
+  "name": "Screen Text",
+  "description": "Copy any text on screen. A keybinding (Super+C) freezes the screen and makes its text selectable, like in a document: drag across text and let go to copy it. QR codes can be opened or copied, links opened. Text is recognised locally (OpenCV + tesseract); needs the screen-text-ocr helper.",
+  "version": 1,
+  "version-name": "1.0",
+  "url": "https://github.com/zyasserd/GNOME-OCR",
+  "shell-version": ["50", "51", "52"],
+  "settings-schema": "org.gnome.shell.extensions.screen-text"
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.screen-text" path="/org/gnome/shell/extensions/screen-text/">
+    <key name="show-screen-text" type="as">
+      <default><![CDATA[['<Super>c']]]></default>
+      <summary>Freeze the screen and select its text</summary>
+    </key>
+  </schema>
+</schemalist>
