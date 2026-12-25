@@ -76,9 +76,12 @@ def test_sigterm_stops_cleanly(tmp_path):
 
     env = dict(os.environ, XDG_RUNTIME_DIR=str(tmp_path))
     proc = subprocess.Popen([sys.executable, "-m", "screen_text_ocr", "--image", str(big)],
-                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=env)
-    time.sleep(0.3)
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+    # wait for the first word rather than a fixed delay: by then the SIGTERM handler is
+    # installed and recognition is under way (a fixed sleep raced start-up on busy builders)
+    assert proc.stdout.readline()
     proc.send_signal(signal.SIGTERM)
+    proc.stdout.read()
     assert proc.wait(timeout=10) in (0, 128 + signal.SIGTERM)
     assert not [p for p in tmp_path.iterdir() if p.name.startswith("screen-text-")], \
         "temporary crops are removed"
@@ -92,7 +95,11 @@ def test_bad_input_is_an_error_not_a_traceback(tmp_path):
 
 
 def test_words_are_printed_as_they_are_recognised(tmp_path):
-    """The first words come out well before the last ones."""
+    """The first words come out well before the last ones.
+
+    Timed from the first line, not from launch: interpreter start-up and detection
+    vary a lot on a busy machine and say nothing about streaming. Buffered output
+    would arrive in one burst; streamed output is spread over the recognition time."""
     path = tmp_path / "big.png"
     screen = fake_screen()
     tiled = Image.new("RGB", (900, 300 * 8))
@@ -101,13 +108,10 @@ def test_words_are_printed_as_they_are_recognised(tmp_path):
     tiled.save(path)
     proc = subprocess.Popen([sys.executable, "-m", "screen_text_ocr", "--image", str(path), "--workers", "2"],
                             stdout=subprocess.PIPE)
-    start = time.monotonic()
-    proc.stdout.readline()
-    first = time.monotonic() - start
-    proc.stdout.read()
-    total = time.monotonic() - start
+    arrivals = [time.monotonic() for _ in iter(proc.stdout.readline, b"")]
     assert proc.wait() == 0
-    assert first < total / 2
+    assert len(arrivals) >= 8
+    assert arrivals[-1] - arrivals[0] > 0.05
 
 
 def test_region_reads_only_that_region_harder(tmp_path):
